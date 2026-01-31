@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Island Fortune - Idle Survival Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- LEFT PANEL: Island Display -->
+        <div id="island-view">
+            <div id="island-display">
+                <div id="island-emoji">🏝️</div>
+                <h1 id="island-name">Mystery Island</h1>
+                <p id="island-level">Level <span id="level">1</span> Castaway</p>
+                
+                <button id="click-button">
+                    <span>GATHER</span>
+                    <span>RESOURCES</span>
+                </button>
+                
+                <div class="stat-row">
+                    <div class="stat-box">
+                        <div class="stat-label">Total Score</div>
+                        <div class="stat-value" id="total-score">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">$ISLAND</div>
+                        <div class="stat-value" id="tokens">0</div>
+                    </div>
+                </div>
+                
+                <div class="info-text">
+                    Click to gather resources • Upgrade to automate • Compete for rewards
+                </div>
+            </div>
+        </div>
+        
+        <!-- RIGHT PANEL: Game Systems -->
+        <div id="side-panel">
+            <!-- Wallet Connect -->
+            <button id="wallet-connect" class="btn-primary">
+                🔗 Connect Wallet (Base Network)
+            </button>
+            
+            <!-- Tabs -->
+            <div class="tab-container">
+                <button class="tab-btn active" data-tab="resources">📦 Resources</button>
+                <button class="tab-btn" data-tab="daily">🎰 Daily</button>
+                <button class="tab-btn" data-tab="leaderboard">🏆 Leaderboard</button>
+            </div>
+            
+            <!-- TAB 1: Resources -->
+            <div id="resources-content" class="tab-content active">
+                <div class="panel-section">
+                    <h3 class="section-title">📦 Your Resources</h3>
+                    
+                    <div class="resource-grid">
+                        <div class="resource-item">
+                            <div class="resource-icon">🪵</div>
+                            <div class="resource-info">
+                                <div class="resource-name">Wood</div>
+                                <div class="resource-count" id="wood-count">0</div>
+                                <div class="resource-rate">+<span id="wood-rate">0</span>/sec</div>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <div class="resource-icon">🪨</div>
+                            <div class="resource-info">
+                                <div class="resource-name">Stone</div>
+                                <div class="resource-count" id="stone-count">0</div>
+                                <div class="resource-rate">+<span id="stone-rate">0</span>/sec</div>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <div class="resource-icon">🌾</div>
+                            <div class="resource-info">
+                                <div class="resource-name">Fiber</div>
+                                <div class="resource-count" id="fiber-count">0</div>
+                                <div class="resource-rate">+<span id="fiber-rate">0</span>/sec</div>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <div class="resource-icon">🐟</div>
+                            <div class="resource-info">
+                                <div class="resource-name">Fish</div>
+                                <div class="resource-count" id="fish-count">0</div>
+                                <div class="resource-rate">+<span id="fish-rate">0</span>/sec</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3 class="section-title">⬆️ Upgrades</h3>
+                    
+                    <div class="upgrade-card">
+                        <div class="upgrade-header">
+                            <span class="upgrade-icon">👷</span>
+                            <div>
+                                <div class="upgrade-name">Auto Gatherer</div>
+                                <div class="upgrade-desc">Automatically gathers all resources</div>
+                            </div>
+                        </div>
+                        <div class="upgrade-stats">
+                            <div>Owned: <span id="gatherer-count">0</span></div>
+                            <div>Cost: <span id="gatherer-cost">100</span> 🪵</div>
+                            <div>Production: +<span id="gatherer-production">1</span>/sec each</div>
+                        </div>
+                        <button class="btn-upgrade" id="buy-gatherer">Buy Auto Gatherer</button>
+                    </div>
+                    
+                    <div class="upgrade-card">
+                        <div class="upgrade-header">
+                            <span class="upgrade-icon">⚡</span>
+                            <div>
+                                <div class="upgrade-name">Click Multiplier</div>
+                                <div class="upgrade-desc">Increase resources per click</div>
+                            </div>
+                        </div>
+                        <div class="upgrade-stats">
+                            <div>Level: <span id="multiplier-level">1</span></div>
+                            <div>Cost: <span id="multiplier-cost">250</span> 🪨</div>
+                            <div>Next: +<span id="multiplier-next">2</span> per click</div>
+                        </div>
+                        <button class="btn-upgrade" id="buy-multiplier">Upgrade Multiplier</button>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3 class="section-title">🎖️ Achievements</h3>
+                    
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🏝️</div>
+                        <div class="achievement-info">
+                            <div class="achievement-title">First Steps</div>
+                            <div class="achievement-desc">Gather 100 total resources</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="achievement-1"></div>
+                            </div>
+                            <div class="achievement-progress"><span id="ach-1-progress">0</span>/100</div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-item">
+                        <div class="achievement-icon">⚡</div>
+                        <div class="achievement-info">
+                            <div class="achievement-title">Click Master</div>
+                            <div class="achievement-desc">Click 1000 times</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="achievement-2"></div>
+                            </div>
+                            <div class="achievement-progress"><span id="ach-2-progress">0</span>/1000</div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-item">
+                        <div class="achievement-icon">💎</div>
+                        <div class="achievement-info">
+                            <div class="achievement-title">Resource Hoarder</div>
+                            <div class="achievement-desc">Have 10,000 total resources</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="achievement-3"></div>
+                            </div>
+                            <div class="achievement-progress"><span id="ach-3-progress">0</span>/10000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TAB 2: Daily -->
+            <div id="daily-content" class="tab-content">
+                <div class="panel-section">
+                    <h3 class="section-title">🎰 Daily Lucky Spin</h3>
+                    <p class="section-desc">Spin once every 24 hours for amazing rewards!</p>
+                    
+                    <div id="spin-container">
+                        <div id="spin-wheel">🎲</div>
+                        <div id="spin-result"></div>
+                        <button id="spin-btn" class="btn-primary">SPIN NOW!</button>
+                        <div id="spin-timer">Available now!</div>
+                    </div>
+                    
+                    <div class="rewards-list">
+                        <div class="reward-item">
+                            <span>💰</span>
+                            <span>100-500 Resources</span>
+                            <span class="reward-chance">40%</span>
+                        </div>
+                        <div class="reward-item">
+                            <span>🪙</span>
+                            <span>50-200 $ISLAND</span>
+                            <span class="reward-chance">30%</span>
+                        </div>
+                        <div class="reward-item">
+                            <span>⚡</span>
+                            <span>2x Multiplier (1h)</span>
+                            <span class="reward-chance">20%</span>
+                        </div>
+                        <div class="reward-item">
+                            <span>🎉</span>
+                            <span>JACKPOT!</span>
+                            <span class="reward-chance">10%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3 class="section-title">📋 Daily Quests</h3>
+                    <p class="section-desc">Complete quests for bonus $ISLAND tokens!</p>
+                    
+                    <div class="quest-item">
+                        <div class="quest-info">
+                            <div class="quest-title">✅ Gather 500 Resources</div>
+                            <div class="quest-reward">Reward: 50 $ISLAND</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="quest-1"></div>
+                            </div>
+                            <div class="quest-progress"><span id="quest-1-progress">0</span>/500</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quest-item">
+                        <div class="quest-info">
+                            <div class="quest-title">✅ Buy 5 Upgrades</div>
+                            <div class="quest-reward">Reward: 100 $ISLAND</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="quest-2"></div>
+                            </div>
+                            <div class="quest-progress"><span id="quest-2-progress">0</span>/5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quest-item">
+                        <div class="quest-info">
+                            <div class="quest-title">✅ Reach Level 10</div>
+                            <div class="quest-reward">Reward: 250 $ISLAND</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="quest-3"></div>
+                            </div>
+                            <div class="quest-progress"><span id="quest-3-progress">1</span>/10</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TAB 3: Leaderboard -->
+            <div id="leaderboard-content" class="tab-content">
+                <div class="panel-section">
+                    <h3 class="section-title">🏆 Global Leaderboard</h3>
+                    <p class="section-desc">Top 10 players win $ISLAND tokens every week!</p>
+                    
+                    <div class="leaderboard-list">
+                        <div class="leaderboard-item rank-1">
+                            <div class="rank">#1</div>
+                            <div class="player-info">
+                                <div class="player-name">IslandKing.base</div>
+                                <div class="player-address">0x1234...5678</div>
+                            </div>
+                            <div class="player-score">15,420</div>
+                        </div>
+                        
+                        <div class="leaderboard-item rank-2">
+                            <div class="rank">#2</div>
+                            <div class="player-info">
+                                <div class="player-name">CryptoSurvivor</div>
+                                <div class="player-address">0x8765...4321</div>
+                            </div>
+                            <div class="player-score">12,890</div>
+                        </div>
+                        
+                        <div class="leaderboard-item rank-3">
+                            <div class="rank">#3</div>
+                            <div class="player-info">
+                                <div class="player-name">ResourceMaster</div>
+                                <div class="player-address">0xabcd...efgh</div>
+                            </div>
+                            <div class="player-score">10,234</div>
+                        </div>
+                        
+                        <div class="leaderboard-item">
+                            <div class="rank">#4</div>
+                            <div class="player-info">
+                                <div class="player-name">BaseBuilder</div>
+                                <div class="player-address">0x9876...1234</div>
+                            </div>
+                            <div class="player-score">8,567</div>
+                        </div>
+                        
+                        <div class="leaderboard-item">
+                            <div class="rank">#5</div>
+                            <div class="player-info">
+                                <div class="player-name">TokenHunter</div>
+                                <div class="player-address">0x5555...6666</div>
+                            </div>
+                            <div class="player-score">7,123</div>
+                        </div>
+                        
+                        <div class="leaderboard-item your-rank">
+                            <div class="rank">-</div>
+                            <div class="player-info">
+                                <div class="player-name">You (Not connected)</div>
+                                <div class="player-address">Connect wallet to compete</div>
+                            </div>
+                            <div class="player-score" id="your-leaderboard-score">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="leaderboard-rewards">
+                        <h4>Weekly Rewards:</h4>
+                        <div class="reward-tier">
+                            <span>🥇 1st Place:</span>
+                            <span>1,000 $ISLAND</span>
+                        </div>
+                        <div class="reward-tier">
+                            <span>🥈 2nd Place:</span>
+                            <span>500 $ISLAND</span>
+                        </div>
+                        <div class="reward-tier">
+                            <span>🥉 3rd Place:</span>
+                            <span>250 $ISLAND</span>
+                        </div>
+                        <div class="reward-tier">
+                            <span>🏅 4th-10th:</span>
+                            <span>100 $ISLAND</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Toast -->
+    <div id="notification"></div>
+    
+    <!-- Footer -->
+    <div id="footer">
+        <div>🏝️ Island Fortune - Built on Base</div>
+        <div>Made with ❤️ for the Web3 community</div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
